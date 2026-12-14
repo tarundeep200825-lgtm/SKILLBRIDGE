@@ -1,0 +1,97 @@
+erDiagram
+    STUDENTS ||--o{ STUDENT_SKILLS : "has"
+    SKILLS   ||--o{ STUDENT_SKILLS : "listed in"
+    STUDENTS ||--o{ FRIEND_REQUESTS : "sends / receives"
+    STUDENTS ||--o{ FRIENDS : "is friend of"
+    STUDENTS ||--o{ MESSAGES : "sends / receives"
+    STUDENTS ||--o{ EXCHANGE_REQUESTS : "requests / teaches"
+    SKILLS   ||--o{ EXCHANGE_REQUESTS : "wanted / offered"
+    EXCHANGE_REQUESTS ||--o{ REVIEWS : "gets"
+    STUDENTS ||--o{ REVIEWS : "writes / receives"
+    STUDENTS ||--o{ NOTIFICATIONS : "gets"
+    STUDENTS ||--o{ STUDENT_BADGES : "earns"
+    BADGES   ||--o{ STUDENT_BADGES : "awarded as"
+    STUDENTS ||--o{ REPORTS : "files / is reported in"
+
+    STUDENTS {
+        int student_id PK
+        varchar name
+        varchar roll_number UK
+        varchar email UK
+        varchar branch
+        tinyint semester
+        decimal avg_rating
+        int courses_taught
+        int courses_learned
+        enum status
+    }
+    SKILLS {
+        int skill_id PK
+        varchar skill_name UK
+        enum category
+    }
+    STUDENT_SKILLS {
+        int id PK
+        int student_id FK
+        int skill_id FK
+        enum role
+        enum level
+    }
+    FRIEND_REQUESTS {
+        int request_id PK
+        int sender_id FK
+        int receiver_id FK
+        enum status
+    }
+    FRIENDS {
+        int student_id PK
+        int friend_id PK
+        date since
+    }
+    MESSAGES {
+        int message_id PK
+        int sender_id FK
+        int receiver_id FK
+        varchar body
+        boolean is_seen
+    }
+    EXCHANGE_REQUESTS {
+        int exchange_id PK
+        int requester_id FK
+        int teacher_id FK
+        int skill_id FK
+        int offered_skill_id FK
+        enum status
+    }
+    REVIEWS {
+        int review_id PK
+        int exchange_id FK
+        int reviewer_id FK
+        int reviewee_id FK
+        tinyint rating
+    }
+    NOTIFICATIONS {
+        int notification_id PK
+        int student_id FK
+        varchar message
+        boolean is_read
+    }
+    BADGES {
+        int badge_id PK
+        varchar badge_name UK
+    }
+    STUDENT_BADGES {
+        int student_id PK
+        int badge_id PK
+        date earned_on
+    }
+    REPORTS {
+        int report_id PK
+        int reporter_id FK
+        int reported_id FK
+        enum status
+    }
+    ADMINS {
+        int admin_id PK
+        varchar email UK
+    }
